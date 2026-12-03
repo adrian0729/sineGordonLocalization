@@ -12,4 +12,4 @@ The v2 simulator in [sgloc/](../sgloc/) reproduces this code. `scripts/validate_
 | `graph_designer.py` | Draws paper figures from hard-coded results: `energyRoughSmooth.pdf` (Fig. 1), `finalResults.pdf` (Fig. 4), `impurityPlot.pdf` (Fig. 7), and `5_45_timePlot.pdf`, an earlier two-panel version of Fig. 5 |
 | `movingaverage.py` | Demonstrates the box-car on a synthetic trace (`averageConfirmation.pdf`, used in an early draft) |
 
-The notebook that trained the paper's CNN-BiLSTM, and its dataset, are not available. [sgloc/models.py](../sgloc/models.py) rebuilds that network from the paper's description, and [REPORT.md, Sec. 2](../REPORT.md#2-what-this-work-corrects) compares the rebuild with the published numbers.
+The notebook that trained the paper's CNN-BiLSTM is not part of this folder. [sgloc/models.py](../sgloc/models.py) implements that network in PyTorch, and Appendix B of the v2 preprint ([papers/v2_preprint/](../papers/v2_preprint/)) compares it with the published numbers ([REPORT.md, Sec. 2](../REPORT.md#2-what-this-work-corrects) has the full account).

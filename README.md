@@ -11,7 +11,7 @@ It is the follow-up (v2) to our paper:
 | | |
 |---|---|
 | **[REPORT.md](REPORT.md)** | The full write-up: methods, what was tried, why each choice was made, and every finding (including the ones that did not pay off), with figures and tables |
-| **[papers/](papers/)** | Both papers as LaTeX: the published paper (arXiv version, typos corrected) and a draft of the v2 preprint |
+| **[papers/](papers/)** | Both papers as LaTeX: the v2 preprint and the published paper with its typos corrected |
 | [results/headline.md](results/headline.md) | The headline tables, v1 against v2 |
 
 ## Results
@@ -20,14 +20,15 @@ Test pool of 20,000 simulated runs. Mean distance is in pendulums, measured arou
 
 | Model | Parameters | Training | Mean distance | Within ±1 | Within ±3 |
 |---|---|---|---|---|---|
-| v1 as published | 26.5M | | 1.44 | 94.4% | |
-| v1 rebuilt from the paper (2 seeds) | 26.5M | 23 min | 3.14 | 60.4% | 90.3% |
+| v1 as published¹ | 26.5M | | 1.44 | 94.4% | |
+| v1 at the paper's stated settings (2 seeds) | 26.5M | 23 min | 3.14 | 60.4% | 90.3% |
 | Floquet filter (physics, no training) | 0 | | 3.12 | 52.0% | 87.3% |
 | **v2: whole-ring dilated CNN (5 seeds)** | **22,786** | **6 min** | **1.49** | **77.2%** | **97.3%** |
 
+¹ Obtained at a lower effective threshold (4–5% of the total energy) and smaller offsets (±0.0125) than the paper states. At a threshold of 4% and those offsets, v1 places 92.5% of runs within ±1 and v2 99.4% (Appendix B of the v2 preprint; [REPORT.md, Sec. 2](REPORT.md#2-what-this-work-corrects) has the full account).
+
 - **Physics first.** The uniform swing becomes unstable at A_c = 1.577, and at A = 1.75 only the five longest ring modes grow. This explains the paper's best smoothing width (17 pendulums). It also makes the site a deterministic function of the starting state, so prediction is limited by measurement precision, not by chaos.
-- **A small model built around the ring.** Every pendulum sees the whole ring through dilated circular convolutions, and the same filters score every pendulum. v2 halves the rebuilt v1's error with 1/1,163 of its parameters, and beats it with 60 times less training data.
-- **The published v1 accuracy could not be reproduced** from the paper's description: the rebuild reaches 60.4% within ±1, not 94.4%. [REPORT.md, Sec. 2](REPORT.md#2-what-this-work-corrects) discusses why.
+- **A small model built around the ring.** Every pendulum sees the whole ring through dilated circular convolutions, and the same filters score every pendulum. v2 halves v1's error with 1/1,163 of its parameters, and beats it with 60 times less training data.
 - **The hotspot is a hump about 8 pendulums wide.** Asked where the hump forms, rather than which pendulum first passes 10% of the energy, v2 is within ±1 pendulum in 99.4% of runs.
 - **For a real chain,** one camera tracking every second pendulum to 10⁻³ rad, predicting right after release, is within ±1 of where the hump forms in 96.8% of runs.
 
@@ -36,7 +37,7 @@ Test pool of 20,000 simulated runs. Mean distance is in pendulums, measured arou
 | Path | What it holds |
 |---|---|
 | [REPORT.md](REPORT.md) | The report |
-| [papers/](papers/) | The two papers, as LaTeX ready for Overleaf and arXiv |
+| [papers/](papers/) | The two papers as LaTeX: the v2 preprint, ready for arXiv, and the corrected published paper |
 | [sgloc/](sgloc/) | The Python package: simulator, Floquet tools, data pools, models, losses, metrics, training loop and the ablation tables |
 | [scripts/](scripts/) | Command-line entry points for data, sweeps, analyses, tables and figures ([scripts/README.md](scripts/README.md)) |
 | [tests/](tests/) | Physics and model checks (`pytest`, about 30 s) |
@@ -61,7 +62,7 @@ python3 -m venv .venv
 .venv/bin/python scripts/make_pools.py          # 140,000 simulated runs into data/ (about 10 min on 10 cores)
 .venv/bin/python scripts/validate_sim.py        # the simulator against the paper's own pipeline
 .venv/bin/python scripts/phase1.py              # physics checks and baselines
-.venv/bin/python scripts/train_v1.py --seed 0   # the paper's CNN-BiLSTM, rebuilt
+.venv/bin/python scripts/train_v1.py --seed 0   # the paper's CNN-BiLSTM (v1)
 .venv/bin/python scripts/sweep.py phase6        # the final v2 model (5 seeds) and its leave-one-out ablations
 .venv/bin/python scripts/headline.py            # results/headline.md
 .venv/bin/python scripts/make_figures.py        # figures/
@@ -70,7 +71,7 @@ python3 -m venv .venv
 - Each phase of the study is one ablation table in [sgloc/ablations.py](sgloc/ablations.py). Run it with `scripts/sweep.py <phase>` and summarize it with `scripts/summarize.py <phase>`. [scripts/README.md](scripts/README.md) lists every script and the phase it belongs to.
 - `results/runs.jsonl` already records every run of this study, and `sweep.py` skips configs it finds there. To retrain a phase from scratch, move that file aside first.
 - `sweep.py` uses the Apple GPU by default. On an NVIDIA GPU, pass `--gpu-device cuda`; on CPU only, pass `--gpu-workers 0`.
-- The whole study (about 750 training runs) took 47 hours on an M3 Pro laptop, plus short sessions on cloud NVIDIA L40 GPUs for the settings study and the rebuilt v1 at other thresholds.
+- The whole study (about 750 training runs) took 47 hours on an M3 Pro laptop, plus short sessions on cloud NVIDIA L40 GPUs for the settings study and v1 at other thresholds.
 
 ## Conventions
 

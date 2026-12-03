@@ -7,6 +7,9 @@ __pycache__/
 data/
 runs/
 
+# arXiv upload, built as described in papers/README.md
+papers/*.tar.gz
+
 # Local working folders
 overleaf/
 .claude/

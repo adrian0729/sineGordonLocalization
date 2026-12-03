@@ -275,6 +275,9 @@ for fewer words that mean more, and for figures that read at a glance. The text 
 
 ### Before posting (blocking)
 
+Status, 2026-12-03: items 1–4 are done, and for item 5 the plain link stands unless a tag is chosen.
+[ARXIV.md](ARXIV.md) has the upload and the form values; only the arXiv endorsement is pending.
+
 1. **Author.** Adrian Mittal alone (decided 2026-11-02), Department of Physics, Carnegie Mellon University;
    almittal@andrew.cmu.edu. v2 is new work that cites Ref. [v1] for the earlier results.
 2. **Appendix B and the published accuracy.** It treats the retrained CNN-BiLSTM as v1's network and states

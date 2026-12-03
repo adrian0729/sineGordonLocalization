@@ -23,7 +23,7 @@ These are not typos. They need a decision from the authors before anything is ch
 - **Eq. (5) and the code book each spring's energy to opposite neighbours.** Eq. (5) books it to the left neighbour (θ_n − θ_{n−1}). The code books it to the right (θ_n − θ_{n+1}). The statistics are the same by symmetry, but the labelled site can differ. The code's energy is also 2 × Eq. (5), which does not change the 10% threshold.
 - **Even kernel sizes.** Eq. (6) describes odd windows (2k + 1). Kernel sizes 10, 20 and 30 are even. The code averages K sites and shifts the result by ⌊K/2⌋.
 - **Input scaler.** The StandardScaler was fit before the train/test split, as Sec. 2.3 describes. This leaks a little test-set information.
-- **ML accuracy.** The rebuilt model does not reproduce the reported accuracy: about 60% within ±1, against the published 94.4%. See [REPORT.md, Sec. 2](../../REPORT.md#2-what-this-work-corrects).
+- **ML accuracy.** At the threshold and offsets the paper states, the network places about 60% of runs within ±1, against the published 94.4%. The published accuracy was obtained at an effective threshold of 4–5% of the total energy and offsets of ±0.0125 (Appendix B of the v2 preprint; [REPORT.md, Sec. 2](../../REPORT.md#2-what-this-work-corrects) has the full account).
 
 ## 3. Inconsistent numbers
 
