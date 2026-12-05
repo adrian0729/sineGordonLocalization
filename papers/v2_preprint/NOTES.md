@@ -287,6 +287,8 @@ Status, 2026-12-03: items 1–4 are done, and for item 5 the plain link stands u
    Appendix B, Conclusions (limitations). `REPORT.md` (Sec. 2) keeps the hedged account of the rebuild.
 3. **Acknowledgements** (added 2026-11-02, after the Conclusions as in v1) thank L.Q. English and the other
    coauthors of Ref. [v1] for the collaboration this work builds on. No funding to add (the user, 2026-11-04).
+   Since 2026-12-05 they also state that an AI assistant helped write the code and edit the text, which arXiv's
+   policy asks authors to report.
 4. **Before uploading to arXiv** (which publishes the TeX source): `main.tex` has 10 `%` comment lines
    (checked 2026-11-25): two build notes, one layout note and section dividers. None is sensitive, so stripping
    them is optional. Check with `grep -n '%' main.tex`.

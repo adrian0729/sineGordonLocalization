@@ -1,9 +1,10 @@
 # Posting the v2 preprint to arXiv
 
-Status, 2026-12-04: final. The approved PDF is the build of commit 9ccc59e. Since then `main.tex` has gained only
-`\pdfoutput=1` in its first line, which makes arXiv compile with pdfLaTeX and leaves the PDF unchanged. The
-primary category is now nlin.PS, which fits a paper on energy localization better than nlin.CD, and the endorsement
-is being requested for it.
+Status, 2026-12-05: final. The approved PDF is the build of commit 9ccc59e. Since then `main.tex` has gained
+`\pdfoutput=1` in its first line, which makes arXiv compile with pdfLaTeX, and one sentence in the
+Acknowledgements, which reports the use of an AI assistant as arXiv's policy asks. The primary category is now
+nlin.PS, which fits a paper on energy localization better than nlin.CD, and the endorsement for it has been
+requested.
 
 ## Upload
 
@@ -15,10 +16,11 @@ keep macOS metadata files out of it.
 ```
 
 `papers/v2_preprint.tar.gz` (git-ignored) holds 11 files: `main.tex`, `main.bbl` (arXiv does not run BibTeX),
-`fig_schematic.tex` (the TikZ schematic) and the eight figure PDFs. Checked on 2026-12-03: unpacked into an empty
-folder, it compiles with pdfLaTeX alone (TeX Live 2025) without warnings into 21 pages, and their text is
-identical to the approved PDF. All eight DOIs in the bibliography resolve, and the repository link opens the
-public repository. After uploading, compare arXiv's preview with the approved PDF before submitting.
+`fig_schematic.tex` (the TikZ schematic) and the eight figure PDFs. Checked on 2026-12-05: unpacked into an empty
+folder, it compiles with pdfLaTeX alone (TeX Live 2025) without warnings into 21 pages, and their text differs
+from the approved PDF only by the sentence in the Acknowledgements. All eight DOIs in the bibliography resolve, and
+the repository link opens the public repository. After uploading, compare arXiv's preview with the approved PDF
+before submitting; the only difference should be that sentence.
 
 ## Form values
 
