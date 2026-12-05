@@ -1,8 +1,9 @@
 # Posting the v2 preprint to arXiv
 
-Status, 2026-12-03: final. The approved PDF is the build of commit 9ccc59e. Since then `main.tex` has gained only
+Status, 2026-12-04: final. The approved PDF is the build of commit 9ccc59e. Since then `main.tex` has gained only
 `\pdfoutput=1` in its first line, which makes arXiv compile with pdfLaTeX and leaves the PDF unchanged. The
-endorsement for nlin.CD has been requested.
+primary category is now nlin.PS, which fits a paper on energy localization better than nlin.CD, and the endorsement
+is being requested for it.
 
 ## Upload
 
@@ -24,8 +25,8 @@ public repository. After uploading, compare arXiv's preview with the approved PD
 | Field | Value |
 |---|---|
 | License | CC BY 4.0, as the repository already licenses the papers in `papers/` |
-| Primary category | nlin.CD (or nlin.PS, if the endorser suggests it) |
-| Cross-list | cs.LG |
+| Primary category | nlin.PS (Pattern Formation and Solitons) |
+| Cross-list | cs.LG (optionally also nlin.CD) |
 | Title | Physics-guided machine-learning prediction of spontaneous energy localization in a sine-Gordon pendulum ring |
 | Authors | Adrian Mittal |
 | Comments | 21 pages, 9 figures, 5 tables. Code and data: https://github.com/adrian0729/sineGordonLocalization |
